@@ -1,0 +1,49 @@
+
+phase8:
+  random_state: 42
+
+  input:
+    data_dir: data/processed/phase6
+    train_file: train.csv
+    validation_file: validation.csv
+    test_file: test.csv
+
+  columns:
+    text: normalized_text
+    label: auto
+
+  labels:
+    allowed:
+      - negative
+      - neutral
+      - positive
+
+  tokenizer:
+    max_length: 128
+    truncation: true
+
+  training:
+    epochs: 2
+    train_batch_size: 8
+    eval_batch_size: 16
+    learning_rate: 0.00002
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    gradient_clip: 1.0
+    early_stopping_patience: 2
+    num_workers: 0
+
+  models:
+    bert:
+      enabled: false
+      pretrained_name: bert-base-uncased
+
+    distilbert:
+      enabled: true
+      pretrained_name: distilbert-base-uncased
+
+  output:
+    model_dir: artifacts/models/phase8
+    report_dir: artifacts/reports/phase8
+    save_test_predictions: true
+    save_confusion_matrix: true

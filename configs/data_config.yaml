@@ -1,0 +1,144 @@
+
+dataset:
+  name: "amazon_customer_reviews"
+  description: "Customer product review benchmark"
+
+  input_directory: "data/raw"
+  interim_directory: "data/interim"
+  processed_directory: "data/processed"
+  rejected_directory: "data/rejected"
+
+  supported_extensions:
+    - ".csv"
+    - ".xlsx"
+    - ".xls"
+    - ".json"
+    - ".jsonl"
+
+  encoding: "utf-8"
+  max_file_size_mb: 500
+
+schema:
+  required_columns:
+    - review_text
+
+  canonical_columns:
+    - feedback_id
+    - customer_id
+    - product_id
+    - review_text
+    - rating
+    - sentiment
+    - source
+    - created_at
+
+  column_aliases:
+    feedback_id:
+      - review_id
+      - id
+      - feedback_id
+
+    customer_id:
+      - user_id
+      - customer_id
+
+    product_id:
+      - asin
+      - product_id
+      - product_identifier
+
+    review_text:
+      - review_text
+      - feedback_text
+      - text
+      - review
+      - content
+      - comment
+
+    rating:
+      - overall
+      - stars
+      - score
+      - rating
+
+    sentiment:
+      - sentiment
+      - label
+      - sentiment_label
+
+    created_at:
+      - review_time
+      - timestamp
+      - date
+      - created_at
+
+    source:
+      - source
+      - platform
+
+validation:
+  allow_missing_rating: true
+  allow_missing_sentiment: true
+  allow_missing_customer_id: true
+  minimum_text_length: 1
+  maximum_text_length: 20000
+  rating_min: 1
+  rating_max: 5
+
+profiling:
+  calculate_text_length: true
+  calculate_word_count: true
+  generate_visualizations: true
+  generate_json_report: true
+  generate_csv_reports: true
+
+
+column_aliases:
+  feedback_id:
+    - review_id
+    - id
+    - feedback_id
+
+  customer_id:
+    - user_id
+    - reviewerid
+    - customer_id
+
+  product_id:
+    - asin
+    - parent_asin
+    - product_id
+
+  review_text:
+    - review_text
+    - reviewtext
+    - review_body
+    - feedback_text
+    - text
+    - review
+    - content
+    - comment
+    - body
+
+  rating:
+    - overall
+    - stars
+    - score
+    - rating
+
+  sentiment:
+    - sentiment
+    - label
+    - sentiment_label
+
+  created_at:
+    - review_time
+    - reviewtime
+    - unixreviewtime
+    - timestamp
+    - date
+    - created_at
+
+  source:
+    - source
+    - platform

@@ -1,0 +1,74 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.ai/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Formatting and linting
+.ruff_cache/
+.mypy_cache/
+.black_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/*.log
+logs/*.log.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML artifacts
+mlruns/
+wandb/
+checkpoints/
+
+# Data
+data/raw/*
+data/external/*
+data/interim/*
+data/processed/*
+data/rejected/*
+
+!data/raw/.gitkeep
+!data/external/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/rejected/.gitkeep
+
+# Model artifacts
+artifacts/models/*
+artifacts/vectorizers/*
+artifacts/reports/*
+
+!artifacts/models/.gitkeep
+!artifacts/vectorizers/.gitkeep
+!artifacts/reports/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

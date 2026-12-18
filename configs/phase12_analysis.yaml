@@ -1,0 +1,32 @@
+
+phase12:
+  random_state: 42
+
+  phase10:
+    training_file: data/processed/phase10/phase10_training_data.csv
+    id_column: feedback_id
+    text_column: normalized_text
+    emotion_column: emotion_label
+    topic_column: topic_label
+
+  phase11:
+    report_dir: artifacts/reports/phase11
+    summary_file: artifacts/reports/phase11/phase11_summary.json
+
+  analysis:
+    tasks:
+      - sentiment
+      - emotion
+      - topic
+
+    # A class below this count is flagged for annotation review.
+    minority_class_threshold: 20
+
+    # Review examples with confidence below this value.
+    low_confidence_threshold: 0.60
+
+    # Maximum number of records in each review queue.
+    max_review_records: 500
+
+  output:
+    report_dir: artifacts/reports/phase12

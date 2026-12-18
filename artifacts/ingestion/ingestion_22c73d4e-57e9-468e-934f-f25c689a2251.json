@@ -1,0 +1,26 @@
+{
+    "job_id": "22c73d4e-57e9-468e-934f-f25c689a2251",
+    "filename": "amazon_reviews.csv",
+    "source": "cli",
+    "checksum_sha256": "a88348c20ed3f85d647e8fbaac0a730ab2f09f95e5d1f4bcf1f9e3650ef624d7",
+    "created_at": "2026-12-17T14:30:31.743072+00:00",
+    "completed_at": "2026-12-17T14:30:49.072157+00:00",
+    "total_records": 568454,
+    "valid_records": 393567,
+    "rejected_records": 174887,
+    "duplicate_records": 0,
+    "valid_file": "data\\interim\\valid_feedback_22c73d4e-57e9-468e-934f-f25c689a2251.csv",
+    "rejected_file": "data\\rejected\\rejected_feedback_22c73d4e-57e9-468e-934f-f25c689a2251.csv",
+    "validation_report": {
+        "total_records": 568454,
+        "valid_records": 393567,
+        "invalid_records": 174887,
+        "missing_text": 0,
+        "empty_text": 0,
+        "duplicate_ids": 0,
+        "duplicate_text": 174884,
+        "invalid_ratings": 0,
+        "missing_sentiment": 568454,
+        "invalid_timestamps": 0
+    }
+}

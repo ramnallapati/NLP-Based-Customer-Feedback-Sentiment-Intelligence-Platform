@@ -1,0 +1,55 @@
+
+phase11:
+  random_state: 42
+
+  input:
+    # Each entry represents one model evaluated on one task.
+    # Files must follow the standardized CSV schema described above.
+    candidates:
+      - task: sentiment
+        model_name: phase9_best_traditional
+        validation_file: data/evaluation/phase11/sentiment/validation_traditional.csv
+        test_file: data/evaluation/phase11/sentiment/test_traditional.csv
+
+      - task: sentiment
+        model_name: phase8_transformer
+        validation_file: data/evaluation/phase11/sentiment/validation_transformer.csv
+        test_file: data/evaluation/phase11/sentiment/test_transformer.csv
+
+      - task: emotion
+        model_name: phase10_emotion
+        validation_file: data/evaluation/phase11/emotion/validation_emotion.csv
+        test_file: data/evaluation/phase11/emotion/test_emotion.csv
+
+      - task: topic
+        model_name: phase10_topic
+        validation_file: data/evaluation/phase11/topic/validation_topic.csv
+        test_file: data/evaluation/phase11/topic/test_topic.csv
+
+  columns:
+    sample_id: sample_id
+    text: text
+    true_label: y_true
+    predicted_label: y_pred
+    confidence: confidence
+
+  validation:
+    minimum_samples: 10
+    require_same_test_ids: true
+
+  selection:
+    metric: macro_f1
+    higher_is_better: true
+
+  bootstrap:
+    enabled: true
+    iterations: 1000
+    confidence_level: 0.95
+
+  latency:
+    enabled: true
+    warmup_iterations: 5
+    benchmark_iterations: 100
+
+  output:
+    report_dir: artifacts/reports/phase11

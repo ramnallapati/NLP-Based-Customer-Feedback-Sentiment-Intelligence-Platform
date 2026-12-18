@@ -1,0 +1,55 @@
+
+preprocessing:
+  version: "1.0.0"
+
+  input:
+    text_column: review_text
+
+  output:
+    cleaned_column: cleaned_text
+    normalized_column: normalized_text
+    tokens_column: tokens
+    model_text_column: model_text
+    stemming_column: stemmed_tokens
+    lemmatized_column: lemmatized_tokens
+
+  cleaning:
+    remove_html: true
+    remove_urls: true
+    normalize_unicode: true
+    remove_email: true
+    remove_extra_whitespace: true
+    remove_control_characters: true
+    preserve_emojis: true
+
+  normalization:
+    lowercase: true
+    expand_contractions: true
+    remove_punctuation: true
+    remove_numbers: false
+    preserve_negation: true
+
+  tokenization:
+    method: regex
+    min_token_length: 1
+
+  linguistic:
+    remove_stopwords: true
+    stemming: false
+    lemmatization: false
+    language: english
+
+  validation:
+    minimum_text_length: 1
+    maximum_text_length: 20000
+    drop_empty_after_cleaning: true
+
+  reporting:
+    generate_json: true
+    generate_csv: true
+
+  directories:
+    input: data/interim
+    processed: data/processed
+    rejected: data/rejected
+    reports: artifacts/reports/phase5

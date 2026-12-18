@@ -1,0 +1,31 @@
+
+application:
+  name: "NLP Customer Feedback Intelligence"
+  version: "1.0.0"
+  environment: "development"
+
+data:
+  supported_formats:
+    - csv
+    - xlsx
+  encoding: "utf-8"
+
+preprocessing:
+  lowercase: true
+  remove_html: true
+  remove_urls: true
+  preserve_negation: true
+
+database:
+  type: "postgresql"
+  pool_size: 5
+  max_overflow: 10
+
+api:
+  version: "v1"
+  prefix: "/api/v1"
+
+logging:
+  level: "INFO"
+  rotation: true
+  backup_count: 5

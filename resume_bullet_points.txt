@@ -1,0 +1,8 @@
+### NLP-Based Customer Feedback & Sentiment Intelligence Platform
+**Technologies:** Python, Pandas, NumPy, Scikit-learn, TF-IDF, Logistic Regression, PyTorch, Hugging Face Transformers, FastAPI, Streamlit, PostgreSQL, SQLAlchemy, Alembic, JWT, Docker, Pytest.
+
+- Developed an enterprise-style NLP platform using **Python, Scikit-learn, and Hugging Face Transformers** to analyze customer reviews and extract sentiment, emotion, and topic insights using traditional ML and transformer-based approaches.
+- Implemented a **multi-task NLP inference pipeline** supporting sentiment, emotion, topic, and aspect-analysis API workflows, integrating trained model artifacts using Joblib and Transformer model loading.
+- Designed a **PostgreSQL database with 9 relational tables** using SQLAlchemy and Alembic to manage customer feedback, prediction results, model metadata, topics, and user records.
+- Built **FastAPI REST APIs** for feedback CRUD operations, JWT-based authentication, role-based access control, NLP inference, and **5 analytics endpoints** covering overview, sentiment, emotions, topics, and trends.
+- Developed a **Streamlit analytics dashboard** for customer feedback insights and designed Docker-based deployment, GitHub Actions CI/CD, health checks, structured logging, and automated testing workflows.

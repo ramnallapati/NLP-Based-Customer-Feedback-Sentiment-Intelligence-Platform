@@ -1,0 +1,17 @@
+artifacts/models/.gitkeep
+artifacts/vectorizers/.gitkeep
+artifacts/reports/.gitkeep
+
+data/raw/.gitkeep
+data/external/.gitkeep
+data/interim/.gitkeep
+data/processed/.gitkeep
+data/rejected/.gitkeep
+
+evaluation/metrics/.gitkeep
+evaluation/reports/.gitkeep
+
+frontend/pages/.gitkeep
+frontend/components/.gitkeep
+
+logs/.gitkeep

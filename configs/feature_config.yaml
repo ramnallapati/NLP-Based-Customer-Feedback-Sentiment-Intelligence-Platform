@@ -1,0 +1,70 @@
+
+phase6:
+  random_state: 42
+
+input:
+  text_column: normalized_text
+  original_text_column: review_text
+  rating_column: rating
+  sentiment_column: sentiment
+  date_column: created_at
+  customer_id_column: customer_id
+  product_id_column: product_id
+
+labels:
+  strategy: existing_or_rating
+  rating_mapping:
+    negative:
+      - 1
+      - 2
+    neutral:
+      - 3
+    positive:
+      - 4
+      - 5
+  existing_label_priority: true
+  allowed_labels:
+    - negative
+    - neutral
+    - positive
+
+text_features:
+  generate_character_count: true
+  generate_word_count: true
+  generate_sentence_count: true
+  generate_average_word_length: true
+  generate_exclamation_count: true
+  generate_question_count: true
+  generate_uppercase_ratio: true
+  generate_digit_count: true
+
+metadata_features:
+  generate_rating_features: true
+  generate_date_features: true
+  generate_customer_features: true
+  generate_product_features: true
+
+tfidf:
+  enabled: true
+  max_features: 20000
+  min_df: 2
+  max_df: 0.95
+  ngram_range:
+    - 1
+    - 2
+  sublinear_tf: true
+
+split:
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15
+  stratify: true
+
+output:
+  processed_directory: data/processed/phase6
+  artifact_directory: artifacts/features/phase6
+  report_directory: artifacts/reports/phase6
+  save_tfidf: true
+  save_feature_names: true
+  save_eda_report: true
+  save_visualizations: true

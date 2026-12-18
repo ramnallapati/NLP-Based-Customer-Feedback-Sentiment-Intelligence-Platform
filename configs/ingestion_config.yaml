@@ -1,0 +1,36 @@
+
+ingestion:
+  supported_extensions:
+    - .csv
+    - .xlsx
+    - .xls
+    - .json
+    - .jsonl
+
+  max_file_size_mb: 500
+  batch_size: 1000
+  encoding: utf-8
+
+  directories:
+    raw: data/raw
+    interim: data/interim
+    processed: data/processed
+    rejected: data/rejected
+    reports: artifacts/ingestion
+
+  duplicate_detection:
+    enabled: true
+    strategy: feedback_id
+    text_normalization: true
+
+  validation:
+    minimum_text_length: 1
+    maximum_text_length: 20000
+    rating_min: 1
+    rating_max: 5
+
+  output:
+    save_valid_records: true
+    save_rejected_records: true
+    save_job_report: true
+    file_format: csv

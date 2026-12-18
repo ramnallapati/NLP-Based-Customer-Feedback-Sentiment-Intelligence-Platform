@@ -1,0 +1,50 @@
+
+phase10:
+  random_state: 42
+
+  input:
+    source_file: data/processed/valid_feedback_preprocessed.csv
+    text_column: normalized_text
+    emotion_column: emotion_label
+    topic_column: topic_label
+
+  annotation:
+    output_file: data/processed/phase10/feedback_annotation_template.csv
+
+  emotion:
+    enabled: true
+    labels:
+      - joy
+      - anger
+      - sadness
+      - fear
+      - surprise
+      - disgust
+      - neutral
+
+  topic:
+    enabled: true
+    labels:
+      - product_quality
+      - delivery
+      - pricing
+      - customer_support
+      - refund
+      - usability
+      - product_features
+      - other
+
+  model:
+    min_samples_per_class: 2
+    test_size: 0.20
+    max_features: 30000
+    ngram_range:
+      - 1
+      - 2
+    min_df: 1
+    max_iter: 1000
+    class_weight: balanced
+
+  output:
+    model_dir: artifacts/models/phase10
+    report_dir: artifacts/reports/phase10

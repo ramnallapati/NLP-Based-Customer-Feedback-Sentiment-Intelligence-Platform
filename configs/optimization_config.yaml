@@ -1,0 +1,56 @@
+
+phase9:
+  random_state: 42
+
+  input:
+    data_dir: data/processed/phase6
+    feature_dir: artifacts/features/phase6
+    train_file: train.csv
+    validation_file: validation.csv
+    test_file: test.csv
+    train_matrix: train_tfidf.npz
+    validation_matrix: validation_tfidf.npz
+    test_matrix: test_tfidf.npz
+    vectorizer_file: tfidf_vectorizer.joblib
+
+  columns:
+    text: normalized_text
+    label: auto
+
+  optimization:
+    enabled: true
+    cv_folds: 5
+    scoring: f1_macro
+    n_iter: 10
+    tune_models:
+      - logistic_regression
+      - naive_bayes
+
+  ensemble:
+    enabled: true
+    voting: soft
+    weights:
+      logistic_regression: 2
+      naive_bayes: 1
+      random_forest: 1
+
+  error_analysis:
+    enabled: true
+    max_examples_per_class: 100
+
+  explainability:
+    shap:
+      enabled: true
+      background_samples: 50
+      explain_samples: 30
+      max_display: 15
+
+    lime:
+      enabled: true
+      num_samples: 1000
+      num_features: 10
+      explain_index: 0
+
+  output:
+    model_dir: artifacts/models/phase9
+    report_dir: artifacts/reports/phase9
